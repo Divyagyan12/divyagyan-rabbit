@@ -1,0 +1,502 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Divyagyan Sonowal | Full Stack Developer Portfolio</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Outfit', 'sans-serif'],
+                    },
+                    colors: {
+                        primary: '#3b82f6', 
+                        secondary: '#10b981', 
+                        dark: '#0f172a', 
+                        card: '#1e293b', 
+                    },
+                    animation: {
+                        'pulse-slow': 'pulse 3s cubic-bezier(0.4, 0, 0.6, 1) infinite',
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        ::-webkit-scrollbar { width: 10px; }
+        ::-webkit-scrollbar-track { background: #0f172a; }
+        ::-webkit-scrollbar-thumb { background: #334155; border-radius: 5px; }
+        ::-webkit-scrollbar-thumb:hover { background: #475569; }
+
+        .glass {
+            background: rgba(30, 41, 59, 0.7);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        .reveal { opacity: 0; transform: translateY(30px); transition: all 0.8s ease-out; }
+        .reveal.active { opacity: 1; transform: translateY(0); }
+        .delay-100 { transition-delay: 100ms; }
+        .delay-200 { transition-delay: 200ms; }
+        .delay-300 { transition-delay: 300ms; }
+
+        /* --- ANIMATED LANDSCAPE SCENERY --- */
+        .scenery-container {
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            z-index: -1;
+            background: linear-gradient(to bottom, #020617 0%, #172554 60%, #1e1b4b 100%);
+            overflow: hidden;
+        }
+
+        .star {
+            position: absolute;
+            background: white;
+            border-radius: 50%;
+            animation: twinkle var(--duration) ease-in-out infinite;
+            opacity: var(--opacity);
+        }
+
+        @keyframes twinkle {
+            0%, 100% { transform: scale(1); opacity: var(--opacity); }
+            50% { transform: scale(1.5); opacity: 1; }
+        }
+
+        .moon {
+            position: absolute;
+            top: 10%; right: 15%; width: 120px; height: 120px;
+            background: radial-gradient(circle at 30% 30%, #fefce8, #fef08a);
+            border-radius: 50%;
+            box-shadow: 0 0 60px rgba(254, 240, 138, 0.3);
+            animation: moon-glow 4s ease-in-out infinite alternate;
+        }
+
+        .mountain { position: absolute; bottom: 0; width: 100%; will-change: transform; transition: transform 0.1s ease-out; }
+        .mountain-back {
+            height: 45%; background: #1e293b;
+            clip-path: polygon(0% 100%, 0% 40%, 20% 80%, 45% 20%, 65% 60%, 85% 30%, 100% 70%, 100% 100%);
+            opacity: 0.6;
+        }
+        .mountain-mid {
+            height: 35%; background: #334155;
+            clip-path: polygon(0% 100%, 0% 100%, 15% 55%, 35% 85%, 55% 45%, 75% 75%, 90% 50%, 100% 90%, 100% 100%);
+            opacity: 0.8;
+        }
+        .mountain-front {
+            height: 20%; background: #475569;
+            clip-path: polygon(0% 100%, 0% 60%, 10% 90%, 25% 60%, 40% 95%, 60% 45%, 80% 90%, 100% 70%, 100% 100%);
+        }
+
+        /* --- CLOUD ANIMATIONS --- */
+        .cloud {
+            position: absolute;
+            background: rgba(255, 255, 255, 0.08);
+            border-radius: 50px;
+            filter: blur(4px);
+            animation: float-cloud linear infinite;
+        }
+
+        @keyframes float-cloud {
+            from { transform: translateX(-200px); }
+            to { transform: translateX(110vw); }
+        }
+
+        /* Project Banner Animation */
+        @keyframes gradientShift {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+        .animated-banner {
+            background-size: 200% 200%;
+            animation: gradientShift 5s ease infinite;
+        }
+
+        /* Floating Animation for Doraemon */
+        @keyframes floating {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-15px); }
+        }
+        .float-avatar {
+            animation: floating 3s ease-in-out infinite;
+        }
+
+        /* Glowing Dot */
+        .glow-dot {
+            width: 10px;
+            height: 10px;
+            background-color: #10b981;
+            border-radius: 50%;
+            display: inline-block;
+            box-shadow: 0 0 10px #10b981, 0 0 20px #10b981;
+            animation: pulse-glow 2s infinite;
+        }
+        @keyframes pulse-glow {
+            0% { transform: scale(0.9); opacity: 0.7; }
+            50% { transform: scale(1.2); opacity: 1; }
+            100% { transform: scale(0.9); opacity: 0.7; }
+        }
+    </style>
+</head>
+<body class="bg-dark text-slate-300 font-sans selection:bg-primary selection:text-white overflow-x-hidden">
+
+    <div class="scenery-container">
+        <div class="moon"></div>
+        <!-- Clouds Crossing -->
+        <div class="cloud" style="width: 100px; height: 30px; top: 12%; animation-duration: 25s; animation-delay: 0s;"></div>
+        <div class="cloud" style="width: 70px; height: 22px; top: 22%; animation-duration: 18s; animation-delay: 5s;"></div>
+        <div class="cloud" style="width: 90px; height: 28px; top: 18%; animation-duration: 30s; animation-delay: 10s;"></div>
+        <div class="cloud" style="width: 65px; height: 20px; top: 32%; animation-duration: 22s; animation-delay: 15s;"></div>
+        
+        <div id="stars-container"></div>
+        <div id="m-back" class="mountain mountain-back"></div>
+        <div id="m-mid" class="mountain mountain-mid"></div>
+        <div id="m-front" class="mountain mountain-front"></div>
+    </div>
+
+    <!-- Navigation -->
+    <nav class="fixed w-full z-50 glass transition-all duration-300" id="navbar">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-20">
+                <div class="flex-shrink-0 flex items-center cursor-pointer" onclick="window.scrollTo(0,0)">
+                    <span class="text-2xl font-bold text-white tracking-tighter">
+                        &lt;Divya<span class="text-primary">Gyan</span>/&gt;
+                    </span>
+                </div>
+                
+                <div class="hidden md:flex space-x-8 items-center">
+                    <a href="#about" class="text-slate-300 hover:text-primary transition-colors text-sm font-medium uppercase tracking-wider">About</a>
+                    <a href="#skills" class="text-slate-300 hover:text-primary transition-colors text-sm font-medium uppercase tracking-wider">Skills</a>
+                    <a href="#projects" class="text-slate-300 hover:text-primary transition-colors text-sm font-medium uppercase tracking-wider">Projects</a>
+                    <a href="#contact" class="px-5 py-2.5 rounded-full bg-primary hover:bg-blue-600 text-white font-medium transition-all transform hover:scale-105 shadow-lg shadow-primary/25">
+                        Hire Me
+                    </a>
+                </div>
+                <div class="md:hidden flex items-center">
+                    <button id="mobile-menu-btn" class="text-slate-300 hover:text-white">
+                        <i class="fas fa-bars text-2xl"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+        <div id="mobile-menu" class="hidden md:hidden glass border-t border-slate-700/50 absolute w-full px-4 pt-2 pb-6 space-y-2">
+            <a href="#about" class="block px-3 py-2 text-slate-300 hover:text-white" onclick="toggleMenu()">About</a>
+            <a href="#skills" class="block px-3 py-2 text-slate-300 hover:text-white" onclick="toggleMenu()">Skills</a>
+            <a href="#projects" class="block px-3 py-2 text-slate-300 hover:text-white" onclick="toggleMenu()">Projects</a>
+            <a href="#contact" class="block px-3 py-2 text-primary" onclick="toggleMenu()">Hire Me</a>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="min-h-screen flex items-center justify-center pt-20 relative">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col-reverse lg:flex-row items-center gap-12">
+            <div class="flex-1 text-center lg:text-left z-10">
+                <div class="inline-block px-3 py-1 mb-4 text-xs font-semibold tracking-wider text-primary uppercase bg-primary/10 rounded-full reveal">
+                    Full Stack Developer
+                </div>
+                <h1 class="text-5xl lg:text-7xl font-bold text-white mb-6 leading-tight reveal delay-100">
+                    Hello, I'm <br>
+                    <span class="text-transparent bg-clip-text bg-gradient-to-r from-primary to-secondary">Divyagyan Sonowal</span>
+                </h1>
+                <p class="text-lg text-slate-400 mb-8 max-w-2xl mx-auto lg:mx-0 reveal delay-200">
+                    Self-taught developer building high-performance web applications and digital experiences with modern architecture.
+                </p>
+                <div class="flex flex-col sm:flex-row gap-4 justify-center lg:justify-start reveal delay-300">
+                    <a href="#about" class="px-8 py-3.5 rounded-full bg-white text-dark font-bold hover:bg-slate-200 transition-all shadow-lg shadow-white/10">
+                        Know Me More
+                    </a>
+                    <a href="#contact" class="px-8 py-3.5 rounded-full border border-slate-600 text-white font-medium hover:border-primary hover:text-primary transition-all">
+                        Let's Talk
+                    </a>
+                </div>
+            </div>
+            <div class="flex-1 relative reveal delay-200">
+                <div class="relative w-full max-w-md mx-auto group">
+                    <div class="absolute -inset-4 bg-gradient-to-tr from-blue-400/30 to-sky-300/30 rounded-full blur-3xl opacity-40 group-hover:opacity-60 transition duration-1000"></div>
+                    <div class="relative flex items-center justify-center float-avatar">
+                        <img src="https://upload.wikimedia.org/wikipedia/en/b/bd/Doraemon_character.png" 
+                             alt="Doraemon Character" 
+                             class="w-full max-w-[320px] h-auto drop-shadow-[0_20px_50px_rgba(59,130,246,0.3)] group-hover:drop-shadow-[0_20px_60px_rgba(59,130,246,0.5)] transition-all duration-500"
+                             onerror="this.src='https://cdn-icons-png.flaticon.com/512/588/588308.png'">
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 1. ABOUT ME -->
+    <section id="about" class="py-24 bg-dark/30 backdrop-blur-sm relative z-10">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-12 items-center">
+                <div class="reveal">
+                    <div class="bg-card rounded-2xl overflow-hidden shadow-2xl border border-slate-700">
+                        <div class="bg-slate-900 px-4 py-2 flex items-center space-x-2 border-b border-slate-700">
+                            <div class="w-3 h-3 rounded-full bg-red-500"></div>
+                            <span class="text-xs text-slate-500">Experience.json</span>
+                        </div>
+                        <div class="p-6 font-mono text-sm text-slate-300">
+                            <p><span class="text-purple-400">const</span> <span class="text-blue-400">stats</span> = {</p>
+                            <p class="pl-4">professional_exp: <span class="text-yellow-400">0</span>,</p>
+                            <p class="pl-4">determination: <span class="text-yellow-400">100</span>,</p>
+                            <p class="pl-4">projects_built: <span class="text-yellow-400">6+</span>,</p>
+                            <p class="pl-4">current_status: <span class="text-green-400">'Ready for Work'</span></p>
+                            <p>}</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="reveal delay-200">
+                    <h2 class="text-3xl font-bold text-white mb-6">About Me</h2>
+                    <p class="text-slate-400 leading-relaxed mb-6">
+                        Honestly? <span class="text-white font-semibold">I have 0 professional experience.</span> I'm just a guy who decided to stop watching from the sidelines and started building. 
+                    </p>
+                    <p class="text-slate-400 leading-relaxed mb-6">
+                        This portfolio is my first major step. I spent countless hours debugging, searching documentation, and refining designs to prove that passion and grit can bridge the gap where "formal years" are missing.
+                    </p>
+                    <div class="flex gap-4">
+                        <a href="https://github.com/Divyagyan12" target="_blank" class="flex items-center gap-2 text-white hover:text-primary transition-colors">
+                            <i class="fab fa-github"></i> github.com/Divyagyan12
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 2. SKILLS -->
+    <section id="skills" class="py-24 relative z-10">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16 reveal">
+                <h2 class="text-3xl font-bold text-white mb-4">Programming & Tools</h2>
+                <div class="h-1 w-20 bg-primary mx-auto rounded-full"></div>
+            </div>
+            
+            <div class="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-6 gap-4">
+                <div class="bg-card p-4 rounded-xl border border-slate-700 text-center reveal">
+                    <i class="fab fa-js text-3xl text-yellow-400 mb-2"></i>
+                    <p class="text-white text-xs font-semibold">JavaScript</p>
+                </div>
+                <div class="bg-card p-4 rounded-xl border border-slate-700 text-center reveal delay-100">
+                    <i class="fab fa-react text-3xl text-blue-400 mb-2"></i>
+                    <p class="text-white text-xs font-semibold">React.js</p>
+                </div>
+                <div class="bg-card p-4 rounded-xl border border-slate-700 text-center reveal delay-200">
+                    <i class="fab fa-python text-3xl text-blue-500 mb-2"></i>
+                    <p class="text-white text-xs font-semibold">Python</p>
+                </div>
+                <div class="bg-card p-4 rounded-xl border border-slate-700 text-center reveal delay-300">
+                    <i class="fab fa-java text-3xl text-red-500 mb-2"></i>
+                    <p class="text-white text-xs font-semibold">Java</p>
+                </div>
+                <div class="bg-card p-4 rounded-xl border border-slate-700 text-center reveal">
+                    <i class="fas fa-terminal text-3xl text-emerald-400 mb-2"></i>
+                    <p class="text-white text-xs font-semibold">C Language</p>
+                </div>
+                <div class="bg-card p-4 rounded-xl border border-slate-700 text-center reveal delay-100">
+                    <i class="fab fa-html5 text-3xl text-orange-500 mb-2"></i>
+                    <p class="text-white text-xs font-semibold">HTML5/CSS3</p>
+                </div>
+                <div class="bg-card p-4 rounded-xl border border-slate-700 text-center reveal delay-200">
+                    <i class="fas fa-database text-3xl text-sky-400 mb-2"></i>
+                    <p class="text-white text-xs font-semibold">SQL</p>
+                </div>
+                <div class="bg-card p-4 rounded-xl border border-slate-700 text-center reveal delay-300">
+                    <i class="fab fa-git-alt text-3xl text-red-400 mb-2"></i>
+                    <p class="text-white text-xs font-semibold">Git</p>
+                </div>
+                <div class="bg-card p-4 rounded-xl border border-slate-700 text-center reveal">
+                    <i class="fas fa-cube text-3xl text-purple-400 mb-2"></i>
+                    <p class="text-white text-xs font-semibold">Tailwind CSS</p>
+                </div>
+                <div class="bg-card p-4 rounded-xl border border-slate-700 text-center reveal delay-100">
+                    <i class="fab fa-node-js text-3xl text-green-500 mb-2"></i>
+                    <p class="text-white text-xs font-semibold">Node.js</p>
+                </div>
+                <div class="bg-card p-4 rounded-xl border border-slate-700 text-center reveal delay-200">
+                    <i class="fas fa-cloud text-3xl text-blue-300 mb-2"></i>
+                    <p class="text-white text-xs font-semibold">Firebase</p>
+                </div>
+                <div class="bg-card p-4 rounded-xl border border-slate-700 text-center reveal delay-300">
+                    <i class="fas fa-mobile-alt text-3xl text-pink-400 mb-2"></i>
+                    <p class="text-white text-xs font-semibold">UI/UX Design</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 3. PROJECTS -->
+    <section id="projects" class="py-24 relative z-10">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16 reveal">
+                <h2 class="text-3xl md:text-4xl font-bold text-white mb-4">Featured <span class="text-primary">Projects</span></h2>
+                <div class="h-1 w-20 bg-primary mx-auto rounded-full"></div>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- Project 1 -->
+                <div class="project-card bg-card rounded-2xl overflow-hidden border border-slate-700 hover:border-primary transition-all group reveal">
+                    <div class="h-48 relative overflow-hidden animated-banner bg-gradient-to-r from-purple-900 to-indigo-900">
+                        <div class="absolute inset-0 flex items-center justify-center">
+                            <i class="fas fa-brain text-6xl text-white/20 group-hover:scale-125 group-hover:text-purple-400 transition-all duration-500"></i>
+                        </div>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold text-white mb-2">AI Predictive Analytics</h3>
+                        <p class="text-slate-400 text-sm mb-4">A dashboard that uses machine learning to predict market trends and visualize data patterns.</p>
+                        <div class="flex justify-between items-center">
+                            <span class="text-xs text-purple-400 font-mono">Python • React • D3.js</span>
+                            <a href="https://github.com/Divyagyan12" class="text-slate-400 hover:text-white transition-colors"><i class="fab fa-github text-lg"></i></a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Project 2 -->
+                <div class="project-card bg-card rounded-2xl overflow-hidden border border-slate-700 hover:border-primary transition-all group reveal delay-100">
+                    <div class="h-48 relative overflow-hidden animated-banner bg-gradient-to-r from-pink-900 to-red-900">
+                        <div class="absolute inset-0 flex items-center justify-center">
+                            <i class="fas fa-shopping-bag text-6xl text-white/20 group-hover:scale-125 group-hover:text-pink-400 transition-all duration-500"></i>
+                        </div>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold text-white mb-2">Modern E-Commerce</h3>
+                        <p class="text-slate-400 text-sm mb-4">Fully functional storefront with Stripe integration, product management, and user auth.</p>
+                        <div class="flex justify-between items-center">
+                            <span class="text-xs text-pink-400 font-mono">Node.js • Stripe • React</span>
+                            <a href="https://github.com/Divyagyan12" class="text-slate-400 hover:text-white transition-colors"><i class="fab fa-github text-lg"></i></a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Project 3 -->
+                <div class="project-card bg-card rounded-2xl overflow-hidden border border-slate-700 hover:border-primary transition-all group reveal delay-200">
+                    <div class="h-48 relative overflow-hidden animated-banner bg-gradient-to-r from-emerald-900 to-teal-900">
+                        <div class="absolute inset-0 flex items-center justify-center">
+                            <i class="fas fa-tasks text-6xl text-white/20 group-hover:scale-125 group-hover:text-secondary transition-all duration-500"></i>
+                        </div>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold text-white mb-2">Smart Task Manager</h3>
+                        <p class="text-slate-400 text-sm mb-4">A productivity app featuring drag-and-drop tasks and deadline reminders.</p>
+                        <div class="flex justify-between items-center">
+                            <span class="text-xs text-secondary font-mono">React • Firebase</span>
+                            <a href="https://github.com/Divyagyan12" class="text-slate-400 hover:text-white transition-colors"><i class="fab fa-github text-lg"></i></a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 4. HIRE ME -->
+    <section id="contact" class="py-24 relative z-10">
+        <div class="max-w-4xl mx-auto px-4">
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center bg-card rounded-[2rem] p-8 lg:p-12 border border-slate-700 shadow-2xl reveal">
+                <div>
+                    <h2 class="text-4xl font-bold text-white mb-6">Let's <span class="text-primary">Collaborate</span></h2>
+                    <p class="text-slate-400 mb-8">Even with 0 years of office work, I bring 100% effort to every project. Send me a message!</p>
+                    
+                    <div class="space-y-6">
+                        <div class="flex items-center gap-4 group">
+                            <div class="w-12 h-12 rounded-xl bg-primary/10 flex items-center justify-center text-primary group-hover:bg-primary group-hover:text-white transition-all">
+                                <i class="fas fa-envelope"></i>
+                            </div>
+                            <div>
+                                <p class="text-xs text-slate-500 uppercase font-bold">Email Me</p>
+                                <a href="mailto:divyagyansonowal85@gmail.com" class="text-white hover:text-primary">divyagyansonowal85@gmail.com</a>
+                            </div>
+                        </div>
+                        <div class="flex items-center gap-4 group">
+                            <div class="w-12 h-12 rounded-xl bg-primary/10 flex items-center justify-center text-primary group-hover:bg-primary group-hover:text-white transition-all">
+                                <i class="fab fa-github"></i>
+                            </div>
+                            <div>
+                                <p class="text-xs text-slate-500 uppercase font-bold">My Code</p>
+                                <a href="https://github.com/Divyagyan12" target="_blank" class="text-white hover:text-primary">github.com/Divyagyan12</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <form id="contact-form" class="space-y-4">
+                    <div class="grid grid-cols-2 gap-4">
+                        <input type="text" id="name" required placeholder="Name" class="w-full bg-slate-900 border border-slate-700 rounded-xl p-4 text-white focus:outline-none focus:border-primary transition-colors">
+                        <input type="email" id="email" required placeholder="Email" class="w-full bg-slate-900 border border-slate-700 rounded-xl p-4 text-white focus:outline-none focus:border-primary transition-colors">
+                    </div>
+                    <textarea id="message" required placeholder="Your Message" rows="5" class="w-full bg-slate-900 border border-slate-700 rounded-xl p-4 text-white focus:outline-none focus:border-primary transition-colors"></textarea>
+                    <button type="submit" class="w-full bg-primary py-4 rounded-xl font-bold text-white hover:bg-blue-600 transition-all shadow-xl shadow-primary/20 transform active:scale-95">
+                        Send Message
+                    </button>
+                    <p id="form-status" class="text-center text-sm mt-2 hidden"></p>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <footer class="py-12 border-t border-slate-800 text-center relative z-10">
+        <div class="flex items-center justify-center gap-2 mb-4">
+            <span class="glow-dot"></span>
+            <p class="text-emerald-400 font-medium text-sm">Currently available for new projects.</p>
+        </div>
+        <p class="text-slate-500 text-xs uppercase tracking-widest">&copy; 2025 Divyagyan Sonowal • Built with passion</p>
+    </footer>
+
+    <script>
+        // Star generation
+        const starsContainer = document.getElementById('stars-container');
+        for (let i = 0; i < 150; i++) {
+            const star = document.createElement('div');
+            star.classList.add('star');
+            star.style.left = `${Math.random() * 100}%`;
+            star.style.top = `${Math.random() * 60}%`;
+            const size = Math.random() * 2 + 1;
+            star.style.width = `${size}px`; star.style.height = `${size}px`;
+            star.style.setProperty('--duration', `${Math.random() * 3 + 2}s`);
+            star.style.setProperty('--opacity', Math.random());
+            starsContainer.appendChild(star);
+        }
+
+        // Parallax Effect
+        window.addEventListener('scroll', () => {
+            const scrolled = window.pageYOffset;
+            const mBack = document.getElementById('m-back');
+            const mMid = document.getElementById('m-mid');
+            const mFront = document.getElementById('m-front');
+            if (mBack) mBack.style.transform = `translateY(${scrolled * 0.3}px)`;
+            if (mMid) mMid.style.transform = `translateY(${scrolled * 0.15}px)`;
+            if (mFront) mFront.style.transform = `translateY(${scrolled * 0.05}px)`;
+        });
+
+        // Mobile menu toggle
+        function toggleMenu() {
+            document.getElementById('mobile-menu').classList.toggle('hidden');
+        }
+        document.getElementById('mobile-menu-btn').onclick = toggleMenu;
+
+        // Scroll reveal
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('active'); });
+        }, { threshold: 0.1 });
+        document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+        // Form handling (UI only)
+        document.getElementById('contact-form').onsubmit = (e) => {
+            e.preventDefault();
+            const status = document.getElementById('form-status');
+            status.textContent = "Message sent successfully!";
+            status.classList.remove('hidden', 'text-red-400');
+            status.classList.add('text-emerald-400');
+            e.target.reset();
+        }
+    </script>
+</body>
+</html>
